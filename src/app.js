@@ -7,6 +7,7 @@ import atendimentoRoutes from "./routes/atendimentoRoutes.js"
 import pagamentoRoutes from "./routes/pagamentoRoutes.js"
 import despesasRoutes from "./routes/despesaRoutes.js"
 import lembreteRoutes from "./routes/lembreteRoutes.js"
+import dashboardRoutes from "./routes/dashboardRoutes.js"
 
 const app = express()
 
@@ -41,5 +42,11 @@ app.use("/atendimentos", atendimentoRoutes)
 app.use("/pagamentos", pagamentoRoutes)
 app.use("/despesas", despesasRoutes)
 app.use("/lembretes", lembreteRoutes)
+app.use("/dashboard", dashboardRoutes)
+
+// Mantém o contrato da API em JSON mesmo para rotas inexistentes.
+app.use((req, res) => {
+  res.status(404).json({ erro: "Rota não encontrada" })
+})
 
 export default app
