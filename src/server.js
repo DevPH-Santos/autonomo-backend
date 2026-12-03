@@ -13,7 +13,7 @@ try {
 
   connection.release();
 } catch (error) {
-  console.error("❌ Erro ao conectar:", error.message);
+  console.error("❌ Erro ao conectarr:", error.message);
 }
 
 app.listen(PORT, () => {
